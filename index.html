@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070917" />
+    <title>SILAT KERIS: HANDCAST VFX</title>
+    <meta
+      name="description"
+      content="Cast six elemental spells in a moonlit Nusantara courtyard. A live 3D hand gesture sandbox with mouse, touch, and camera controls."
+    />
+    <link rel="icon" type="image/svg+xml" href="./crest.svg" />
+    <link rel="preload" as="image" crossorigin="anonymous" href="./art/mountains.webp" />
+    <link rel="preload" as="image" crossorigin="anonymous" href="./art/pendopo.webp" />
+    <link rel="preload" as="image" crossorigin="anonymous" href="./art/mist.webp" />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Elemental casting courtyard"></canvas>
+    <canvas id="skeleton" aria-hidden="true"></canvas>
+    <div class="vignette"></div>
+    <header>
+      <div class="brand">
+        <img src="./crest.svg" alt="" />
+        <div>
+          <h1>Silat Keris</h1>
+          <div class="subtitle">Handcast VFX</div>
+        </div>
+      </div>
+      <nav aria-label="Sandbox controls">
+        <button id="webcam" title="Enable Webcam Hands" aria-label="Enable Webcam Hands" aria-pressed="false">
+          <i data-icon="camera"></i><span>Enable Webcam Hands</span>
+        </button>
+        <div class="tools">
+          <button id="photo" aria-label="Save PNG" title="Save PNG (P)" aria-keyshortcuts="P">
+            <i data-icon="photo"></i>
+          </button>
+          <button id="sound" aria-label="Mute sound" title="Mute sound (M)" aria-keyshortcuts="M" aria-pressed="true">
+            <i data-icon="sound"></i>
+          </button>
+          <button id="hide" aria-label="Hide HUD" title="Hide HUD (H)" aria-keyshortcuts="H">
+            <i data-icon="eye"></i>
+          </button>
+          <button id="expand" aria-label="Enter fullscreen" title="Enter fullscreen">
+            <i data-icon="expand"></i>
+          </button>
+          <button id="settings" aria-label="Scene settings" title="Scene settings" aria-controls="panel" aria-expanded="false">
+            <i data-icon="settings"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div id="message" role="status" hidden></div>
+      <section aria-label="Spell selector">
+        <h2><span aria-live="polite" id="current">Api Taming Sari</span></h2>
+        <div id="abilities" role="group" aria-label="Abilities"></div>
+      </section>
+    </main>
+    <footer>
+      <div id="mode"><b></b><span>Mouse Mode</span></div>
+      <div id="instructions"></div>
+      <button id="guide" aria-label="Controls and gesture guide" title="Controls and gesture guide (?)" aria-keyshortcuts="?" aria-controls="panel" aria-expanded="false">
+        <i data-icon="book"></i><span>Controls</span><kbd>?</kbd>
+      </button>
+    </footer>
+    <button id="restore" title="Show HUD (H)" aria-label="Show HUD" aria-keyshortcuts="H" hidden>
+      <i data-icon="eye"></i> <span>Show HUD</span> <kbd>H</kbd>
+    </button>
+    <dialog id="panel" aria-label="Scene controls">
+      <div class="panel-header">
+        <button id="help-tab" aria-controls="help-page">Controls</button>
+        <button id="settings-tab" aria-controls="options-page">Settings</button>
+        <button class="circle" id="close" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div id="help-page">
+        <p>Move or drag to aim. Tap to cast, or hold until the ring fills and release for a stronger burst.</p>
+        <div class="keys">
+          <span>Spell <kbd>1–6</kbd></span>
+          <span>Save PNG <kbd>P</kbd></span>
+          <span>Hide HUD <kbd>H</kbd></span>
+          <span>Sound <kbd>M</kbd></span>
+          <span>Recenter <kbd>C</kbd></span>
+          <span>Reset <kbd>R</kbd></span>
+        </div>
+        <h4>Webcam gestures</h4>
+        <dl>
+          <dt>Open palm</dt><dd>Aim &amp; charge</dd>
+          <dt>Fist</dt><dd>Cast burst</dd>
+          <dt>Pinch</dt><dd>Songket vortex</dd>
+          <dt>Two hands apart</dt><dd>Ledang portal</dd>
+          <dt>Peace sign</dt><dd>Nusantara eclipse</dd>
+        </dl>
+        <p class="note">Hand tracking runs on this device. Video stays in your browser.</p>
+      </div>
+      <div id="options-page" hidden>
+        <h4>Graphics</h4>
+        <div class="choices" id="quality" role="group" aria-label="Graphics quality">
+          <button data-quality="auto" aria-pressed="true">Auto</button>
+          <button data-quality="low" aria-pressed="false">Low</button>
+          <button data-quality="med" aria-pressed="false">Med</button>
+          <button data-quality="high" aria-pressed="false">High</button>
+        </div>
+        <h4>Camera</h4>
+        <div class="choices" id="view" role="group" aria-label="Camera preset">
+          <button data-view="court" aria-pressed="true">Courtyard</button>
+          <button data-view="close" aria-pressed="false">Close-up</button>
+        </div>
+        <div class="actions">
+          <button id="center" aria-keyshortcuts="C"><i data-icon="center"></i> Recenter <kbd>C</kbd></button>
+          <button id="reset" aria-keyshortcuts="R"><i data-icon="reset"></i> Reset scene <kbd>R</kbd></button>
+          <button id="clean"><i data-icon="eye"></i> Hide HUD <kbd>H</kbd></button>
+          <button id="mobile-fullscreen"><i data-icon="expand"></i> Fullscreen </button>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
